@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIR Solutions</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            color: #233746;
+        }
+
+        header, footer {
+            background-color: #20465d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 5px 10px;
+            color: white;
+        }
+
+        main {
+            max-width: 750px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        h2 {
+            color: #21685f;
+            border-bottom: 2px solid #c8dcd9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e4f1ef;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select, textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px;
+            font: inherit;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabecera y menú -->
+    <header>
+        <h1>ASIR Solutions</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#soporte">Soporte</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <h2>Inicio</h2>
+            <p>
+                ASIR Solutions es una empresa ficticia de servicios informáticos.
+                Instalamos equipos, configuramos redes y ayudamos a proteger archivos.
+            </p>
+
+            <!-- Las dos imágenes están dibujadas dentro del HTML -->
+            <svg width="100" height="70" viewBox="0 0 100 70" role="img">
+                <title>Ordenador de sobremesa</title>
+                <rect x="5" y="5" width="90" height="48" rx="4" fill="#20465d"/>
+                <rect x="10" y="10" width="80" height="36" fill="#a5dcd4"/>
+                <rect x="45" y="53" width="10" height="8" fill="#20465d"/>
+                <rect x="30" y="61" width="40" height="5" fill="#20465d"/>
+            </svg>
+
+            <svg width="80" height="70" viewBox="0 0 80 70" role="img">
+                <title>Candado de seguridad</title>
+                <circle cx="40" cy="27" r="18" fill="none"
+                        stroke="#20465d" stroke-width="6"/>
+                <rect x="14" y="27" width="52" height="36" rx="4" fill="#21685f"/>
+                <circle cx="40" cy="44" r="4" fill="white"/>
+            </svg>
+        </section>
+
+        <section id="servicios">
+            <h2>Nuestros servicios</h2>
+
+            <h3>Sistemas</h3>
+            <ul>
+                <li>Instalación de Windows y Linux.</li>
+                <li>Mantenimiento de ordenadores.</li>
+            </ul>
+
+            <h3>Redes</h3>
+            <ul>
+                <li>Configuración de routers y redes wifi.</li>
+                <li>Solución de problemas de conexión.</li>
+            </ul>
+
+            <h3>Seguridad</h3>
+            <ul>
+                <li>Creación de copias de seguridad.</li>
+                <li>Configuración de permisos de usuario.</li>
+            </ul>
+        </section>
+
+        <section id="soporte">
+            <h2>Formulario de soporte</h2>
+            <p>Describe una incidencia inventada para probar el formulario.</p>
+
+            <form id="formulario">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" required>
+
+                <label for="servicio">Servicio relacionado</label>
+                <select id="servicio" name="servicio" required>
+                    <option value="">Elige un servicio</option>
+                    <option>Sistemas</option>
+                    <option>Redes</option>
+                    <option>Seguridad</option>
+                </select>
+
+                <label for="problema">¿Qué problema tienes?</label>
+                <textarea id="problema" name="problema" rows="4" required></textarea>
+
+                <button type="submit">Probar envío</button>
+                <p id="aviso" role="status"></p>
+            </form>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <address>Correo de ejemplo: soporte@asirsolutions.example</address>
+
+            <table>
+                <caption>Horario de atención</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Días</th>
+                        <th scope="col">Horario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>De lunes a viernes</td>
+                        <td>09:00 a 17:00</td>
+                    </tr>
+                    <tr>
+                        <td>Sábados y domingos</td>
+                        <td>Cerrado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Práctica 10 · ASIR Solutions</p>
+    </footer>
+
+    <script>
+        // Muestra la confirmación en la página al completar el formulario.
+        const formulario = document.getElementById("formulario");
+
+        formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            document.getElementById("aviso").textContent =
+                "Has completado el formulario de prueba.";
+        });
+    </script>
+</body>
+</html>
